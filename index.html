@@ -157,9 +157,11 @@
       }
       .tooth-img {
         width: 1600%; max-width: none; height: 100%; display: block;
-        animation: toothspin 12s steps(16) infinite; will-change: transform;
       }
-      @keyframes toothspin { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+      .tooth-canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      }
+      .rating-row { margin-bottom: 24px; }
       .tooth-shadow {
         position: absolute; z-index: 0; bottom: 7%; left: 50%; transform: translateX(-50%);
         width: 52%; height: 24px; border-radius: 50%;
@@ -398,7 +400,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; }
-        .tooth-img { animation: none; }
+        .tooth-canvas { display: none; }
         .float-label { animation: none; }
       }
     </style>
@@ -447,13 +449,15 @@
       <section class="hero" id="top">
         <div class="wrap hero-grid">
           <div>
-            <span class="rating-pill">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span>4.6 on Google</span>
-              <span class="dim">· 9 reviews</span>
-            </span>
             <h1>Gentle dental care, right here in West Adams.</h1>
             <p class="lede">Normandie Dental Clinic is your neighbourhood practice on West Adams Boulevard, led by <strong>Dr. Susan R. Pan, DDS</strong>. Request an appointment online in a minute — the clinic confirms every booking personally by phone.</p>
+            <div class="rating-row">
+              <span class="rating-pill">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span>4.6 on Google</span>
+                <span class="dim">· 9 reviews</span>
+              </span>
+            </div>
             <div class="hero-actions">
               <a class="btn btn-solid" href="#book">Book appointment</a>
               <a class="btn btn-outline" href="tel:+13237300924">Call (323) 730-0924</a>
@@ -464,6 +468,7 @@
             <span class="float-label fl-2">Gentle dental care</span>
             <div class="tooth-viewport" aria-hidden="true">
               <img class="tooth-img" src="assets/tooth-sprite.png" alt="" width="6496" height="337" />
+              <canvas class="tooth-canvas" id="tooth-canvas" width="812" height="674"></canvas>
             </div>
             <div class="tooth-shadow" aria-hidden="true"></div>
             <span class="float-label fl-3">West Adams · Los Angeles</span>
@@ -1189,6 +1194,82 @@
           refreshOwnerSignin();
           showPanel(null);
         });
+      })();
+    </script>
+    <script>
+      /* Hero tooth — perfectly smooth, continuous rotation.
+         A 64-angle sprite (8 x 8 grid) is drawn on a canvas. Every screen
+         refresh blends the two nearest angles by the exact fractional
+         position, so the turn is continuous at any refresh rate: no steps,
+         no easing, no pause and no catch at the loop point. One full turn
+         every 12 seconds, at a constant speed. If this script or the sprite
+         fails to load, the static first frame underneath simply stays. */
+      (function () {
+        "use strict";
+        var canvas = document.getElementById("tooth-canvas");
+        if (!canvas || !canvas.getContext) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        var FRAMES = 64, COLS = 8, FW = 406, FH = 337, TURN_MS = 12000;
+        var angle = 0;        /* position in frame units, 0..FRAMES */
+        var last = null;      /* timestamp of the previous frame */
+        var rafId = null;
+        var inView = true;
+
+        var img = new Image();
+        img.src = "assets/tooth-sprite-64.webp";
+
+        function drawAngle(a) {
+          var base = Math.floor(a);
+          var i0 = base % FRAMES;
+          var frac = a - base;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = 1;
+          ctx.drawImage(img, (i0 % COLS) * FW, Math.floor(i0 / COLS) * FH, FW, FH, 0, 0, canvas.width, canvas.height);
+          if (frac > 0.002) {
+            var i1 = (i0 + 1) % FRAMES;
+            ctx.globalAlpha = frac;
+            ctx.drawImage(img, (i1 % COLS) * FW, Math.floor(i1 / COLS) * FH, FW, FH, 0, 0, canvas.width, canvas.height);
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        function tick(now) {
+          if (last === null) last = now;
+          var dt = now - last;
+          last = now;
+          if (dt > 100) dt = 100; /* a stalled tab resumes gently, never jumps */
+          angle = (angle + (dt / TURN_MS) * FRAMES) % FRAMES;
+          drawAngle(angle);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function play() {
+          if (rafId === null && inView && !document.hidden && img.complete && img.naturalWidth) {
+            last = null;
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function stop() {
+          if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+          last = null;
+        }
+
+        img.onload = function () { drawAngle(0); play(); };
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) stop(); else play();
+        });
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) play(); else stop();
+          }, { threshold: 0.05 }).observe(canvas);
+        }
       })();
     </script>
   </body>
