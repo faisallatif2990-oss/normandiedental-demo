@@ -675,7 +675,8 @@
           try { return JSON.parse(localStorage.getItem("ndc_patient") || "null"); } catch (e) { return null; }
         }
         function savePatient(p) { localStorage.setItem("ndc_patient", JSON.stringify(p)); }
-        function ownerHash() { return localStorage.getItem("ndc_owner_hash") || null; }
+        var PRESET_OWNER_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+        function ownerHash() { return localStorage.getItem("ndc_owner_hash") || PRESET_OWNER_HASH; }
         function digits(s) { return (s || "").replace(/\D/g, ""); }
         function phoneKey(s) { var d = digits(s); return d.length > 10 ? d.slice(-10) : d; }
         function esc(s) {
@@ -976,12 +977,9 @@
           if (e.key === "Enter") tryOwnerLogin();
         });
         function refreshOwnerSignin() {
-          var setup = !ownerHash();
-          document.getElementById("owner-signin-sub").textContent = setup
-            ? "For the clinic team only. This dashboard has no access code yet — choose one now to set it up, and use it to sign in from then on."
-            : "For the clinic team only. Enter the owner access code to see appointment requests.";
-          document.getElementById("o-code-label").textContent = setup ? "Choose an access code (at least 4 characters)" : "Owner access code";
-          document.getElementById("owner-login").textContent = setup ? "Set code & open dashboard" : "Open dashboard";
+          document.getElementById("owner-signin-sub").textContent = "For the clinic team only. Enter the owner access code to see appointment requests.";
+          document.getElementById("o-code-label").textContent = "Owner access code";
+          document.getElementById("owner-login").textContent = "Open dashboard";
         }
         refreshOwnerSignin();
 
@@ -989,22 +987,10 @@
           hideError("owner-error");
           var code = document.getElementById("o-code").value;
           if (!code) return showError("owner-error", "Enter the owner access code.");
-          if (!ownerHash()) {
-            if (code.length < 4) return showError("owner-error", "Choose a code of at least 4 characters.");
-            sha256(code).then(function (h) {
-              localStorage.setItem("ndc_owner_hash", h);
-              ownerAuthed = true;
-              document.getElementById("o-code").value = "";
-              document.getElementById("owner-signin").hidden = true;
-              document.getElementById("owner-dash").hidden = false;
-              renderOwner();
-              toast("Access code set — use it to sign in next time.");
-            });
-            return;
-          }
           sha256(code).then(function (h) {
             if (h === ownerHash()) {
               ownerAuthed = true;
+              document.getElementById("o-code").value = "";
               document.getElementById("owner-signin").hidden = true;
               document.getElementById("owner-dash").hidden = false;
               renderOwner();
