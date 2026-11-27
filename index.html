@@ -269,7 +269,7 @@
       .carousel-head .sec-head { flex: 1; margin-bottom: 0; }
       .carousel-nav { display: flex; gap: 10px; flex: none; padding-bottom: 4px; }
       .car-btn {
-        width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid var(--line);
+        width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
         background: var(--surface); color: var(--ink); cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center;
         transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -277,30 +277,30 @@
       .car-btn:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
       .carousel { overflow: hidden; margin: 32px -24px 0; padding: 8px 24px 16px; }
       .car-track {
-        display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+        display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px;
         padding-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
       }
       .car-track::-webkit-scrollbar { display: none; }
       .svc-card {
-        scroll-snap-align: start; flex: 0 0 302px; max-width: 84vw;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
-        padding: 24px; display: flex; flex-direction: column; gap: 12px;
+        scroll-snap-align: start; flex: 0 0 264px; max-width: 78vw;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        padding: 24px 20px; display: flex; flex-direction: column; gap: 8px;
         box-shadow: 0 8px 24px rgba(23, 51, 44, 0.05);
       }
       .svc-art {
-        height: 120px; border-radius: 16px; background: var(--tint);
+        height: 76px; background: none;
         display: flex; align-items: center; justify-content: center; color: var(--teal);
-        margin-bottom: 8px;
+        margin-bottom: 4px;
       }
-      .svc-card h3 { margin: 0; font-size: 22px; font-weight: 500; }
-      .svc-card p { margin: 0; color: var(--muted); font-size: 15px; }
-      .svc-card .svc-guide { flex: 1; font-size: 14px; }
+      .svc-card h3 { margin: 0; font-size: 20px; font-weight: 500; text-align: center; letter-spacing: 0.01em; }
+      .svc-card p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+      .svc-card .svc-guide { flex: 1; font-size: 13px; text-align: left; margin-top: 8px; }
       .svc-guide .g-line { display: block; }
       .svc-guide .g-line + .g-line { margin-top: 6px; }
       .svc-guide strong { color: var(--ink); font-weight: 700; }
       .svc-card button.linkish {
-        background: none; border: none; color: var(--teal); font-weight: 700; font-size: 15px;
-        cursor: pointer; padding: 6px 0 0; text-align: left; min-height: 36px;
+        background: none; border: none; color: var(--teal); font-weight: 600; font-size: 14px;
+        cursor: pointer; padding: 8px 0 0; text-align: center; min-height: 36px; align-self: center;
       }
 
       /* ---------- Dark section ---------- */
@@ -444,7 +444,7 @@
 
       .rating-pill, .ref-code, .detail-list li span:last-child, .visit-card a.big-phone, .footer-brand a[href^="tel"] { font-variant-numeric: tabular-nums; }
       :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-      .tooth-stage.webgl-on .tooth-still { opacity: 0; }
+      .tooth-stage.sprite-on .tooth-still { opacity: 0; }
       .tooth-still { transition: opacity 0.3s ease; }
 
       /* ---------- Responsive ---------- */
@@ -987,8 +987,8 @@
         var svcGrid = document.getElementById("svc-grid");
         svcGrid.innerHTML = SERVICES.map(function (s) {
           return '<article class="svc-card">' +
-            '<div class="svc-art"><svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(11,107,92,0.14)" aria-hidden="true"><path d="' + TOOTH_PATH + '"/></svg>' +
-            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:-16px;margin-top:26px;">' + s.icon + "</svg></div>" +
+            '<div class="svc-art"><svg width="46" height="46" viewBox="0 0 24 24" fill="rgba(11,107,92,0.14)" aria-hidden="true"><path d="' + TOOTH_PATH + '"/></svg>' +
+            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:-14px;margin-top:22px;">' + s.icon + "</svg></div>" +
             "<h3>" + esc(s.name) + "</h3><p>" + esc(s.blurb) + "</p>" +
             '<p class="svc-guide"><span class="g-line"><strong>What it involves:</strong> ' + esc(s.involves) + '</span><span class="g-line"><strong>Good for:</strong> ' + esc(s.who) + "</span></p>" +
             '<button class="linkish" type="button" data-book-service="' + s.id + '">Book this service →</button>' +
@@ -1357,206 +1357,95 @@
         });
       })();
     </script>
-    <script src="assets/three.min.js"></script>
     <script>
-      /* Turning tooth — a real-time 3D turntable.
-         The tooth is a true 3D model (built in code below) rendered with
-         WebGL and rotated around the vertical Y axis only. The angle is
-         a pure function of elapsed time, angle = (t / 14s) * 360, so it
-         climbs steadily in ONE direction, wraps 360 -> 0 at the exact
-         same pose, and can never rock, sway or ping-pong. There is no
-         frame sequence and no crossfade. If WebGL or the library is
-         unavailable, or the visitor prefers reduced motion, the still
-         tooth photograph underneath simply stays.
+      /* Turning tooth — the site's existing 64-frame turntable sequence,
+         played FORWARD ONLY. The frame position is a pure function of
+         elapsed time, pos = (t / 14s) * 64, so it advances at constant
+         speed in one direction and wraps 63 -> 0 at the same pose: no
+         ping-pong, no reverse, no easing, no sway. Between frames the
+         two nearest poses are crossfaded by the exact fractional
+         position (interpolation), and once the sequence is playing the
+         still tooth underneath is hidden so no static copy can ghost
+         through the transparent frame edges. Reduced-motion visitors,
+         or any failure to load the sequence, keep the still tooth.
          Probe: window.__toothProbe.angle() returns the live angle in
-         degrees (always increasing, modulo 360); .samples records it
-         once a second for monotonic checks. */
+         degrees (frame position x 5.625), always increasing modulo
+         360; .samples records it four times a second. */
       (function () {
         "use strict";
-        var stages = Array.prototype.slice.call(document.querySelectorAll(".tooth-stage"));
-        var canvases = Array.prototype.slice.call(document.querySelectorAll("canvas[data-tooth]"));
+        var canvases = document.querySelectorAll("canvas[data-tooth]");
         if (!canvases.length) return;
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (!window.THREE) return;
 
-        var TURN_MS = 14000;
+        var FRAMES = 64, COLS = 8, FW = 406, FH = 337, TURN_MS = 14000;
+        var img = new Image();
+        var ready = false;
         var startTime = null;
-        var probe = { samples: [], angle: function () { return currentDeg; } };
         var currentDeg = 0;
+        var probe = { samples: [], angle: function () { return currentDeg; } };
         window.__toothProbe = probe;
-
-        function smoothstep(a, b, x) {
-          var t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-          return t * t * (3 - 2 * t);
-        }
-
-        /* Molar geometry: a sphere sculpted in code — widened crown with
-           four soft cusps and a shallow central groove, a pinched neck,
-           then the base splits into two roots with a raised notch
-           (furcation) between them. One continuous surface, so a Y-axis
-           spin reads as a real object turning, from every angle. */
-        function buildToothGeometry() {
-          var geo = new THREE.SphereGeometry(1, 110, 110);
-          var pos = geo.attributes.position;
-          var v = new THREE.Vector3();
-          for (var i = 0; i < pos.count; i++) {
-            v.fromBufferAttribute(pos, i);
-            var t = (v.y + 1) / 2; /* 0 = root tips, 1 = crown top */
-            v.y *= 1.18;
-            v.z *= 0.86;
-            var crown = smoothstep(0.55, 0.95, t);
-            v.x *= 1 + 0.10 * crown;
-            v.z *= 1 + 0.06 * crown;
-            var pinch = Math.exp(-Math.pow((t - 0.40) / 0.10, 2));
-            v.x *= 1 - 0.16 * pinch;
-            v.z *= 1 - 0.16 * pinch;
-            if (t < 0.42) {
-              var d = smoothstep(0.42, 0.0, t);
-              v.x *= 1 - 0.30 * d;
-              v.z *= 1 - 0.38 * d;
-              var dir = v.x >= 0 ? 1 : -1;
-              v.x = v.x * (1 - 0.25 * d) + dir * 0.30 * d * Math.min(1, Math.abs(v.x) * 2.2 + 0.25);
-              var bottomness = smoothstep(0.45, 0.05, t);
-              v.y += 0.60 * d * bottomness * Math.exp(-Math.pow(v.x / 0.30, 2));
-            }
-            var topness = smoothstep(0.80, 1.0, t);
-            if (topness > 0) {
-              var ang = Math.atan2(v.z, v.x);
-              var cusp = Math.pow(0.5 + 0.5 * Math.cos(2 * ang), 1.2) * 0.05;
-              var r = Math.sqrt(v.x * v.x + v.z * v.z);
-              v.y += (cusp - 0.085 * Math.exp(-Math.pow(r / 0.42, 2))) * topness;
-            }
-            pos.setXYZ(i, v.x, v.y, v.z);
-          }
-          geo.computeVertexNormals();
-          return geo;
-        }
-
-        /* Studio reflections without any external file: six small canvas
-           faces (soft window light above, warm floor bounce below) form
-           the environment the enamel reflects. */
-        function makeEnvMap() {
-          function face(top, mid, bot, lightX) {
-            var c = document.createElement("canvas");
-            c.width = 128; c.height = 128;
-            var g = c.getContext("2d");
-            var grad = g.createLinearGradient(0, 0, 0, 128);
-            grad.addColorStop(0, top); grad.addColorStop(0.55, mid); grad.addColorStop(1, bot);
-            g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
-            var rg = g.createRadialGradient(lightX, 30, 4, lightX, 30, 52);
-            rg.addColorStop(0, "rgba(255,255,255,0.95)");
-            rg.addColorStop(1, "rgba(255,255,255,0)");
-            g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
-            return c;
-          }
-          var faces = [
-            face("#dfeeea", "#f4f6f2", "#cfc4a8", 88),
-            face("#dfeeea", "#f4f6f2", "#cfc4a8", 40),
-            face("#ffffff", "#eef3ef", "#d8ded6", 64),
-            face("#b9ac8f", "#a3967c", "#8a7c62", 64),
-            face("#e6efec", "#f6f7f3", "#d3c9ae", 64),
-            face("#d9e6e1", "#eef2ee", "#c9bda0", 64)
-          ];
-          var tex = new THREE.CubeTexture(faces);
-          tex.needsUpdate = true;
-          return tex;
-        }
-
-        var geometry, envMap;
-        try {
-          geometry = buildToothGeometry();
-          envMap = makeEnvMap();
-        } catch (e) { return; }
+        img.onload = function () { ready = true; startAll(); };
+        img.src = "assets/tooth-sprite-64.webp";
 
         function makeStage(canvas) {
-          var renderer;
-          try {
-            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-          } catch (e) { return null; }
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.outputEncoding = THREE.sRGBEncoding;
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.05;
-          renderer.setClearColor(0x000000, 0);
-
-          var scene = new THREE.Scene();
-          var camera = new THREE.PerspectiveCamera(30, 406 / 337, 0.1, 50);
-          camera.position.set(0, 0.15, 5.2);
-          camera.lookAt(0, 0, 0);
-
-          var dark = !!canvas.closest(".dark-band");
-          var material = new THREE.MeshPhysicalMaterial({
-            color: 0xf5f9f7, roughness: 0.22, metalness: 0.0,
-            clearcoat: 0.9, clearcoatRoughness: 0.25,
-            envMap: envMap, envMapIntensity: dark ? 1.25 : 1.05,
-            specularIntensity: 0.6
-          });
-          var mesh = new THREE.Mesh(geometry, material);
-          mesh.position.y = -0.04;
-          scene.add(mesh);
-
-          scene.add(new THREE.HemisphereLight(0xffffff, dark ? 0x1d4a3e : 0xcfc4a8, dark ? 0.55 : 0.75));
-          var key = new THREE.DirectionalLight(0xffffff, dark ? 0.9 : 0.75);
-          key.position.set(2.5, 3.5, 4);
-          scene.add(key);
-          var rim = new THREE.DirectionalLight(dark ? 0x7fe3c8 : 0xbfe3d8, dark ? 1.1 : 0.45);
-          rim.position.set(-3.5, 1.5, -3);
-          scene.add(rim);
-
-          var offset = (parseFloat(canvas.getAttribute("data-offset") || "0") / 64) * Math.PI * 2;
+          var ctx = canvas.getContext("2d");
+          if (!ctx) return null;
+          var offset = parseFloat(canvas.getAttribute("data-offset") || "0") % FRAMES;
           var stageEl = canvas.closest(".tooth-stage");
-          var inView = true, live = false;
+          var live = false, inView = true;
 
-          function fit() {
-            var w = canvas.clientWidth, h = canvas.clientHeight;
-            if (!w || !h) return;
-            renderer.setSize(w, h, false);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
+          function draw(pos) {
+            var base = Math.floor(pos);
+            var i0 = ((base % FRAMES) + FRAMES) % FRAMES;
+            var frac = pos - base;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.globalAlpha = 1;
+            ctx.drawImage(img, (i0 % COLS) * FW, Math.floor(i0 / COLS) * FH, FW, FH, 0, 0, canvas.width, canvas.height);
+            if (frac > 0.002) {
+              var i1 = (i0 + 1) % FRAMES;
+              ctx.globalAlpha = frac;
+              ctx.drawImage(img, (i1 % COLS) * FW, Math.floor(i1 / COLS) * FH, FW, FH, 0, 0, canvas.width, canvas.height);
+              ctx.globalAlpha = 1;
+            }
+            if (!live) {
+              live = true;
+              if (stageEl) stageEl.classList.add("sprite-on");
+            }
           }
-          fit();
-          window.addEventListener("resize", fit);
-
           if ("IntersectionObserver" in window) {
             new IntersectionObserver(function (entries) {
               inView = entries[0].isIntersecting;
             }, { threshold: 0.05 }).observe(canvas);
           }
           return {
-            render: function (angleRad) {
-              if (!inView || document.hidden) { live = false; return; }
-              mesh.rotation.y = angleRad + offset;
-              renderer.render(scene, camera);
-              if (!live) {
-                live = true;
-                if (stageEl) stageEl.classList.add("webgl-on");
-              }
-            }
+            draw: draw,
+            tick: function (pos) { if (inView && !document.hidden) draw(pos + offset); }
           };
         }
 
-        var renderers = [];
+        var stages = [];
         canvases.forEach(function (c) {
           var s = makeStage(c);
-          if (s) renderers.push(s);
+          if (s) stages.push(s);
         });
-        if (!renderers.length) return;
-
         var lastSample = 0;
         function tick(now) {
           if (startTime === null) startTime = now;
-          var elapsed = (now - startTime) % TURN_MS;
-          var angleRad = (elapsed / TURN_MS) * Math.PI * 2;
-          currentDeg = angleRad * 180 / Math.PI;
-          renderers.forEach(function (s) { s.render(angleRad); });
-          if (now - lastSample > 1000) {
+          var pos = ((now - startTime) % TURN_MS) / TURN_MS * FRAMES;
+          currentDeg = pos / FRAMES * 360;
+          stages.forEach(function (s) { s.tick(pos); });
+          if (now - lastSample > 250) {
             lastSample = now;
-            probe.samples.push({ t: Math.round(now), deg: Math.round(currentDeg * 10) / 10 });
-            if (probe.samples.length > 40) probe.samples.shift();
+            probe.samples.push({ t: Math.round(now - startTime), deg: Math.round(currentDeg * 10) / 10 });
+            if (probe.samples.length > 80) probe.samples.shift();
           }
           requestAnimationFrame(tick);
         }
-        requestAnimationFrame(tick);
+        function startAll() {
+          stages.forEach(function (s) { s.draw(0); });
+          requestAnimationFrame(tick);
+        }
+        if (img.complete && img.naturalWidth) { ready = true; startAll(); }
       })();
     </script>
   </body>
