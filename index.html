@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Normandie Dental Clinic — gentle dental care in West Adams, Los Angeles. Dr. Susan R. Pan, DDS. Book an appointment online or call (323) 730-0924." />
+    <link rel="icon" href="data:," />
+    <title>Normandie Dental Clinic — West Adams, Los Angeles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f9f7;
+        --surface: #ffffff;
+        --surface-2: #eef4f1;
+        --ink: #17332c;
+        --muted: #577065;
+        --accent: #0c6b5e;
+        --accent-strong: #095347;
+        --accent-ink: #ffffff;
+        --tint: #e3f0eb;
+        --line: #d9e5df;
+        --gold: #dd9426;
+        --danger: #b3402e;
+        --ok: #1c7a4d;
+        --shadow: 0 18px 44px rgba(18, 51, 43, 0.10);
+        --radius-photo: 30px;
+        --radius-card: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1411;
+          --surface: #14201b;
+          --surface-2: #1a2922;
+          --ink: #e9f3ee;
+          --muted: #9db8ac;
+          --accent: #2fae97;
+          --accent-strong: #57c3ad;
+          --accent-ink: #06231d;
+          --tint: #183028;
+          --line: #27392f;
+          --gold: #e8ab4a;
+          --danger: #e08a76;
+          --ok: #6fce9c;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--accent); }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]), textarea, a.btn { min-height: 44px; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 13.5px;
+      }
+      @media (prefers-color-scheme: dark) { .topbar { background: #060b09; color: #cfe0d8; } }
+      .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 38px; padding-top: 4px; padding-bottom: 4px; }
+      .topbar .addr { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .topbar a { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; }
+      .topbar svg { flex: none; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; gap: 18px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+      .brand { text-decoration: none; color: var(--ink); line-height: 1.15; margin-right: auto; }
+      .brand .bname { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+      .brand .bsub { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+      nav.mainnav { display: flex; gap: 4px; }
+      nav.mainnav a {
+        color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px;
+        padding: 10px 12px; border-radius: 999px; display: inline-flex; align-items: center; min-height: 44px;
+      }
+      nav.mainnav a:hover { background: var(--surface-2); }
+      .header-actions { display: flex; align-items: center; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; font-weight: 600; font-size: 15.5px; text-decoration: none;
+        padding: 11px 22px; border: 1.5px solid transparent; cursor: pointer; text-align: center;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-solid { background: var(--accent); color: var(--accent-ink); }
+      .btn-solid:hover { background: var(--accent-strong); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); }
+      .btn-ghost:hover { background: var(--tint); }
+      .btn-small { padding: 8px 16px; font-size: 14.5px; min-height: 40px; }
+      .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); text-decoration: none; flex: none;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 52px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+      .rating-pill {
+        display: inline-flex; align-items: center; gap: 8px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px 7px 10px;
+        font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(18,51,43,0.06);
+      }
+      .rating-pill .stars { color: var(--gold); letter-spacing: 1px; font-size: 14px; }
+      .rating-pill .dim { color: var(--muted); font-weight: 500; }
+      .hero h1 { font-size: clamp(38px, 5.2vw, 58px); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; margin: 20px 0 16px; }
+      .hero p.lede { font-size: 18.5px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+      .hero p.lede strong { color: var(--ink); }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero-actions .btn { font-size: 16.5px; padding: 14px 28px; }
+      .hero-photo { position: relative; }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-photo); aspect-ratio: 4 / 3.4; box-shadow: var(--shadow); }
+      .hero-photo .card-float {
+        position: absolute; left: 18px; bottom: 18px; background: var(--surface);
+        border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); max-width: 250px;
+      }
+      .hero-photo .card-float .t { font-weight: 700; font-size: 14.5px; }
+      .hero-photo .card-float .s { font-size: 13px; color: var(--muted); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 54px 0; }
+      .sec-head { max-width: 640px; margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; line-height: 1.15; }
+      .sec-head p { color: var(--muted); margin: 0; font-size: 17px; }
+
+      /* ---------- Booking ---------- */
+      .booking-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+        box-shadow: var(--shadow); padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+      }
+      .step-label { font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+      .step-block + .step-block { margin-top: 26px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 500; cursor: pointer;
+        min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .chip:hover { border-color: var(--accent); }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+      .chip .dow { font-weight: 700; }
+      .chip small { font-size: 12.5px; opacity: 0.75; font-weight: 500; }
+      .field { margin-bottom: 16px; }
+      .field label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 7px; }
+      .field label .opt { color: var(--muted); font-weight: 500; }
+      .field input, .field textarea {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg);
+        padding: 12px 15px; font-size: 16px; min-height: 48px;
+      }
+      .field textarea { min-height: 84px; resize: vertical; }
+      .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .form-note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+      .form-error { display: none; background: #fbeae6; color: #8c2f1f; border-radius: 12px; padding: 11px 14px; font-size: 14.5px; margin-bottom: 16px; }
+      @media (prefers-color-scheme: dark) { .form-error { background: #3a1f18; color: #f0b3a2; } }
+      .form-error.show { display: block; }
+      .confirm-box { text-align: left; }
+      .confirm-check {
+        width: 58px; height: 58px; border-radius: 999px; background: var(--tint); color: var(--accent);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+      }
+      .confirm-box h3 { font-size: 27px; margin: 0 0 8px; font-weight: 600; }
+      .ref-code {
+        display: inline-block; background: var(--tint); color: var(--accent-strong); font-weight: 700;
+        border-radius: 10px; padding: 5px 13px; font-size: 16px; letter-spacing: 0.04em; margin: 4px 0 14px;
+      }
+      .detail-list { margin: 0 0 18px; padding: 0; list-style: none; }
+      .detail-list li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+      .detail-list li span:first-child { color: var(--muted); }
+      .detail-list li span:last-child { font-weight: 600; text-align: right; }
+      .review-ask { background: var(--surface-2); border-radius: 16px; padding: 16px 18px; margin-top: 20px; font-size: 15px; }
+      .review-ask .stars { color: var(--gold); letter-spacing: 2px; }
+      .review-ask a { font-weight: 600; }
+
+      /* ---------- Services ---------- */
+      .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      .svc-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+        padding: 22px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .svc-icon {
+        width: 48px; height: 48px; border-radius: 14px; background: var(--tint); color: var(--accent);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .svc-card h3 { margin: 0; font-size: 20px; font-weight: 600; }
+      .svc-card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+      .svc-card button.linkish {
+        background: none; border: none; color: var(--accent); font-weight: 600; font-size: 15px;
+        cursor: pointer; padding: 6px 0 0; text-align: left; min-height: 36px;
+      }
+
+      /* ---------- About ---------- */
+      .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+      .about-photo img { border-radius: var(--radius-photo); aspect-ratio: 4 / 3.6; object-fit: cover; width: 100%; box-shadow: var(--shadow); }
+      .about-grid h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; margin: 0 0 6px; line-height: 1.15; }
+      .about-grid .role { color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 16px; }
+      .about-grid p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+      .about-grid p strong { color: var(--ink); }
+
+      /* ---------- Why band ---------- */
+      .why-band { background: var(--ink); color: var(--bg); border-radius: 30px; padding: 40px; }
+      @media (prefers-color-scheme: dark) { .why-band { background: #060b09; color: #d9e9e1; } }
+      .why-band h2 { margin: 0 0 26px; font-size: clamp(25px, 3.2vw, 33px); font-weight: 600; }
+      .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+      .why-item .n { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; color: var(--accent); font-weight: 700; }
+      @media (prefers-color-scheme: dark) { .why-item .n { color: #57c3ad; } }
+      .why-item h3 { font-family: "Public Sans", sans-serif; font-size: 16.5px; margin: 8px 0 6px; font-weight: 700; }
+      .why-item p { margin: 0; font-size: 14.5px; opacity: 0.82; }
+
+      /* ---------- Visit ---------- */
+      .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .visit-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 26px; }
+      .visit-card h3 { margin: 0 0 14px; font-size: 21px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+      .visit-card h3 svg { color: var(--accent); }
+      .visit-card p { margin: 0 0 8px; font-size: 16.5px; }
+      .visit-card .muted { color: var(--muted); font-size: 15px; }
+      .visit-card a.big-phone { font-size: 21px; font-weight: 700; color: var(--ink); text-decoration: none; }
+      .visit-card a.big-phone:hover { color: var(--accent); }
+
+      /* ---------- Footer ---------- */
+      footer.site { border-top: 1px solid var(--line); margin-top: 20px; padding: 34px 0 44px; }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: space-between; }
+      .footer-in .fname { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 19px; }
+      .footer-in p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+      .owner-link {
+        background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer;
+        text-decoration: underline; text-underline-offset: 3px; padding: 10px 6px; min-height: 44px;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .count-badge {
+        background: var(--danger); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px;
+        min-width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+        text-decoration: none;
+      }
+
+      /* ---------- Panels (patient / owner) ---------- */
+      .panel { display: none; padding: 34px 0 60px; }
+      .panel.open { display: block; }
+      .panel-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+      .panel-head h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 600; margin: 0; flex: 1; }
+      .panel-sub { color: var(--muted); margin: 0 0 24px; max-width: 560px; }
+      .narrow-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; max-width: 480px; box-shadow: var(--shadow); }
+      .appt-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-bottom: 14px;
+      }
+      .appt-top { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .appt-top .svc { font-weight: 700; font-size: 17.5px; flex: 1; min-width: 140px; }
+      .status-pill { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+      .st-requested { background: #fdf0d7; color: #8a5c00; }
+      .st-confirmed { background: var(--tint); color: var(--accent-strong); }
+      .st-completed { background: #e2f2e6; color: var(--ok); }
+      .st-cancelled { background: #f6e3de; color: var(--danger); }
+      .st-cancelreq { background: #f6e3de; color: var(--danger); }
+      @media (prefers-color-scheme: dark) {
+        .st-requested { background: #3d2f10; color: #eec27a; }
+        .st-completed { background: #173626; }
+        .st-cancelled, .st-cancelreq { background: #3a1f18; }
+      }
+      .appt-meta { color: var(--muted); font-size: 15px; margin-top: 6px; }
+      .appt-meta strong { color: var(--ink); }
+      .appt-note { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin-top: 10px; }
+      .appt-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+      .empty-state { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 18px; padding: 30px; text-align: center; color: var(--muted); }
+      .pin-input { letter-spacing: 0.5em; font-size: 22px; text-align: center; font-weight: 700; }
+      .owner-tools { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+      .seg button {
+        border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 15px;
+        font-weight: 600; font-size: 14px; cursor: pointer; min-height: 40px;
+      }
+      .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(80px);
+        background: var(--ink); color: var(--bg); padding: 13px 20px; border-radius: 999px; font-weight: 600;
+        font-size: 15px; box-shadow: var(--shadow); transition: transform 0.25s ease; z-index: 90; max-width: 92vw; text-align: center;
+      }
+      .toast.show { transform: translateX(-50%) translateY(0); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 30px; }
+        .hero { padding-top: 34px; }
+        .hero-photo img { aspect-ratio: 16 / 10; }
+        .why-grid { grid-template-columns: 1fr 1fr; }
+        .booking-card { grid-template-columns: 1fr; gap: 8px; padding: 24px 20px; }
+        .visit-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 720px) {
+        nav.mainnav { display: none; }
+        .header-in { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+        .brand .bname { font-size: 20px; }
+        .header-actions { width: 100%; }
+        .header-actions .btn { flex: 1; padding-left: 10px; padding-right: 10px; }
+        .header-actions .icon-btn { flex: none; }
+      }
+      @media (max-width: 480px) {
+        .why-grid { grid-template-columns: 1fr; }
+        .why-band { padding: 28px 22px; }
+        .hero-actions .btn { flex: 1 1 100%; }
+        .hero-photo .card-float { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+        .topbar .addr .city { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="wrap">
+        <span class="addr">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          1690 W Adams Blvd<span class="city">, Los Angeles, CA 90007</span>
+        </span>
+        <a href="tel:+13237300924">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (323) 730-0924
+        </a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#top" aria-label="Normandie Dental Clinic — home">
+          <span class="bname">Normandie Dental Clinic</span><br />
+          <span class="bsub">West Adams · Los Angeles</span>
+        </a>
+        <nav class="mainnav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#book">Book</a>
+          <a href="#visit">Visit us</a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn" href="tel:+13237300924" aria-label="Call Normandie Dental Clinic at (323) 730-0924">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <button class="btn btn-ghost" type="button" data-open-patient>My Appointments</button>
+          <a class="btn btn-solid" href="#book">Book appointment</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-view">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="rating-pill">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>4.6 on Google</span>
+              <span class="dim">· 9 reviews</span>
+            </span>
+            <h1>Gentle dental care, right here in West Adams.</h1>
+            <p class="lede">Normandie Dental Clinic is your neighbourhood practice on West Adams Boulevard, led by <strong>Dr. Susan R. Pan, DDS</strong>. Request an appointment online in a minute — the clinic confirms every booking personally by phone.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#book">Book appointment</a>
+              <a class="btn btn-outline" href="tel:+13237300924">Call (323) 730-0924</a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="assets/hero.jpg" alt="A dentist chatting with a smiling patient in a bright, modern treatment room" width="1100" height="733" fetchpriority="high" />
+            <div class="card-float">
+              <div class="t">New patients welcome</div>
+              <div class="s">Book online any time — we call to confirm.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking -->
+      <section class="block" id="book" style="padding-top: 26px;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Request an appointment</h2>
+            <p>Pick a service, a day and a time that suits you. This sends a request — the clinic calls your number to confirm the exact appointment.</p>
+          </div>
+
+          <div class="booking-card" id="booking-card">
+            <form id="booking-form" novalidate>
+              <div class="form-error" id="form-error" role="alert"></div>
+              <div class="step-block">
+                <p class="step-label">1 · Choose a service</p>
+                <div class="chips" id="service-chips" role="group" aria-label="Service"></div>
+              </div>
+              <div class="step-block">
+                <p class="step-label">2 · Choose a day</p>
+                <div class="chips" id="day-chips" role="group" aria-label="Day"></div>
+              </div>
+              <div class="step-block">
+                <p class="step-label">3 · Choose a requested time</p>
+                <div class="chips" id="time-chips" role="group" aria-label="Requested time"></div>
+                <p class="form-note">Requested times only — the clinic confirms your exact time by phone.</p>
+              </div>
+            </form>
+            <div>
+              <p class="step-label">4 · Your details</p>
+              <div class="field">
+                <label for="f-name">Full name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Maria Lopez" />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone number</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (323) 555-0142" />
+              </div>
+              <div class="field">
+                <label for="f-note">Anything we should know? <span class="opt">(optional)</span></label>
+                <textarea id="f-note" name="note" placeholder="e.g. Tooth pain on the lower left since Tuesday"></textarea>
+              </div>
+              <button class="btn btn-solid" type="button" id="submit-booking" style="width: 100%; font-size: 16.5px; padding: 14px 22px;">Request appointment</button>
+              <p class="form-note">No payment and nothing is final yet — the clinic calls you back to confirm.</p>
+            </div>
+          </div>
+
+          <div class="booking-card confirm-box" id="booking-confirm" hidden style="grid-template-columns: 1fr;">
+            <div>
+              <div class="confirm-check">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h3 id="confirm-title">Thank you — your request is in.</h3>
+              <p style="color: var(--muted); margin: 0;">Your reference code is <span class="ref-code" id="confirm-ref">ND-0000</span></p>
+              <ul class="detail-list" id="confirm-details"></ul>
+              <p style="margin: 0;">The clinic will call <strong id="confirm-phone"></strong> to confirm your appointment. You can follow its status any time under <strong>My Appointments</strong>.</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+                <button class="btn btn-solid" type="button" data-open-patient>View my appointments</button>
+                <button class="btn btn-ghost" type="button" id="book-another">Book another visit</button>
+              </div>
+              <div class="review-ask">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <p style="margin: 6px 0 0;">Visited us before? If we earned it, a Google review helps other patients find us. <a href="https://www.google.com/maps/search/?api=1&amp;query=Normandie+Dental+Clinic+1690+W+Adams+Blvd+Los+Angeles+CA+90007" target="_blank" rel="noopener">Review us on Google</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="block" id="services" style="padding-top: 10px;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>General dentistry, done gently</h2>
+            <p>Everyday care for the whole family. Call <a href="tel:+13237300924">(323) 730-0924</a> for today's hours and to ask about any treatment.</p>
+          </div>
+          <div class="svc-grid" id="svc-grid"></div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="block" id="about" style="padding-top: 10px;">
+        <div class="wrap about-grid">
+          <div class="about-photo">
+            <img src="assets/dr-pan.jpg" alt="Portrait of a dentist in a white coat smiling in the clinic" width="900" height="600" loading="lazy" />
+          </div>
+          <div>
+            <h2>Meet Dr. Susan R. Pan, DDS</h2>
+            <p class="role">Dentist · Normandie Dental Clinic</p>
+            <p>Dr. Pan is the dentist at Normandie Dental Clinic, caring for patients at <strong>1690 W Adams Boulevard</strong> in the West Adams / Leimert Park neighbourhood of Los Angeles.</p>
+            <p>The practice keeps things simple and personal: honest advice, gentle treatment, and a real phone call to confirm every appointment — no call centres, no rush.</p>
+            <p>New patients are welcome. Request a visit online above, or call the clinic directly.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+              <a class="btn btn-solid" href="#book">Book with Dr. Pan</a>
+              <a class="btn btn-outline" href="tel:+13237300924">Call the clinic</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why patients choose -->
+      <section class="block" style="padding-top: 6px;">
+        <div class="wrap">
+          <div class="why-band">
+            <h2>Why patients choose Normandie Dental</h2>
+            <div class="why-grid">
+              <div class="why-item">
+                <div class="n">01</div>
+                <h3>A real neighbourhood practice</h3>
+                <p>On West Adams Boulevard, serving West Adams, Leimert Park and the surrounding blocks.</p>
+              </div>
+              <div class="why-item">
+                <div class="n">02</div>
+                <h3>Book online, any time</h3>
+                <p>Request a visit whenever it suits you — early morning or late at night.</p>
+              </div>
+              <div class="why-item">
+                <div class="n">03</div>
+                <h3>Confirmed personally</h3>
+                <p>The clinic calls you back itself to confirm your exact appointment time.</p>
+              </div>
+              <div class="why-item">
+                <div class="n">04</div>
+                <h3>Rated 4.6 on Google</h3>
+                <p>Patients rate the clinic 4.6 stars across 9 Google reviews.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit -->
+      <section class="block" id="visit" style="padding-top: 6px;">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Visit the clinic</h2>
+            <p>We are on West Adams Boulevard, between Normandie Ave and Vermont Ave.</p>
+          </div>
+          <div class="visit-grid">
+            <div class="visit-card">
+              <h3>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Find us
+              </h3>
+              <p><strong>Normandie Dental Clinic</strong><br />1690 W Adams Blvd<br />Los Angeles, CA 90007</p>
+              <p class="muted">Wheelchair-accessible entrance and parking.</p>
+              <a class="btn btn-solid btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=Normandie+Dental+Clinic+1690+W+Adams+Blvd+Los+Angeles+CA+90007" target="_blank" rel="noopener" style="margin-top: 10px;">Get directions</a>
+            </div>
+            <div class="visit-card">
+              <h3>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Hours &amp; contact
+              </h3>
+              <p><a class="big-phone" href="tel:+13237300924">(323) 730-0924</a></p>
+              <p class="muted">Call (323) 730-0924 for today's hours — or request an appointment online above and we will call you back.</p>
+              <p class="muted">Credit cards, debit cards and mobile payments accepted.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Patient panel -->
+    <section class="panel" id="patient-panel" aria-label="My appointments">
+      <div class="wrap">
+        <div class="panel-head">
+          <h2>My Appointments</h2>
+          <button class="btn btn-ghost btn-small" type="button" data-close-panels>← Back to site</button>
+        </div>
+        <div id="patient-signin">
+          <p class="panel-sub">Enter the name and phone number you booked with, and your appointments will appear here with their live status.</p>
+          <div class="narrow-card">
+            <div class="form-error" id="patient-error" role="alert"></div>
+            <div class="field">
+              <label for="p-name">Full name</label>
+              <input id="p-name" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="p-phone">Phone number</label>
+              <input id="p-phone" type="tel" autocomplete="tel" />
+            </div>
+            <button class="btn btn-solid" type="button" id="patient-lookup" style="width: 100%;">See my appointments</button>
+          </div>
+        </div>
+        <div id="patient-list-view" hidden>
+          <p class="panel-sub">Signed in as <strong id="patient-who"></strong>. The clinic updates these statuses as your visit is confirmed and completed.</p>
+          <div id="patient-list"></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px;">
+            <button class="btn btn-solid" type="button" id="patient-book-more">Book another appointment</button>
+            <button class="btn btn-ghost" type="button" id="patient-signout">Use a different name</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner panel -->
+    <section class="panel" id="owner-panel" aria-label="Clinic owner dashboard">
+      <div class="wrap">
+        <div class="panel-head">
+          <h2>Clinic Dashboard</h2>
+          <button class="btn btn-ghost btn-small" type="button" data-close-panels>← Back to site</button>
+        </div>
+        <div id="owner-signin">
+          <p class="panel-sub">For the clinic team only. Enter the owner access code to see appointment requests.</p>
+          <div class="narrow-card">
+            <div class="form-error" id="owner-error" role="alert"></div>
+            <div class="field">
+              <label for="o-code">Owner access code</label>
+              <input id="o-code" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" />
+            </div>
+            <button class="btn btn-solid" type="button" id="owner-login" style="width: 100%;">Open dashboard</button>
+          </div>
+        </div>
+        <div id="owner-dash" hidden>
+          <p class="panel-sub"><strong id="owner-new-count"></strong> Setting a status here updates what the patient sees under My Appointments.</p>
+          <div id="owner-list"></div>
+          <div class="narrow-card" style="margin-top: 26px; max-width: 560px;">
+            <h3 class="serif" style="margin: 0 0 6px; font-size: 21px;">Change owner access code</h3>
+            <p style="color: var(--muted); margin: 0 0 16px; font-size: 14.5px;">Use at least 4 digits or characters. The code itself is never stored — only its fingerprint.</p>
+            <div class="form-error" id="code-error" role="alert"></div>
+            <div class="field">
+              <label for="o-cur">Current code</label>
+              <input id="o-cur" type="password" inputmode="numeric" autocomplete="off" maxlength="12" />
+            </div>
+            <div class="field">
+              <label for="o-new">New code</label>
+              <input id="o-new" type="password" inputmode="numeric" autocomplete="off" maxlength="12" />
+            </div>
+            <button class="btn btn-solid" type="button" id="code-save">Save new code</button>
+          </div>
+          <div style="margin-top: 22px;">
+            <button class="btn btn-ghost" type="button" id="owner-signout">Sign out of dashboard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site">
+      <div class="wrap footer-in">
+        <div>
+          <div class="fname">Normandie Dental Clinic</div>
+          <p>1690 W Adams Blvd, Los Angeles, CA 90007 · <a href="tel:+13237300924" style="color: inherit;">(323) 730-0924</a></p>
+          <p>Dr. Susan R. Pan, DDS · Rated 4.6 on Google (9 reviews)</p>
+        </div>
+        <button class="owner-link" type="button" id="owner-open">Clinic Owner Sign-In <span class="count-badge" id="owner-badge" hidden>0</span></button>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------------- Data ---------------- */
+        var SERVICES = [
+          { id: "exam", name: "Exams & Cleanings", blurb: "A full check-up and a gentle professional clean to keep teeth and gums healthy.",
+            icon: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8.5 11 2 2 3.5-4"/>' },
+          { id: "fillings", name: "Fillings", blurb: "Tooth-coloured fillings that repair cavities and blend in with your natural tooth.",
+            icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>' },
+          { id: "crowns", name: "Crowns", blurb: "A strong cap that protects a weak or broken tooth and restores its shape.",
+            icon: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 8Z"/>' },
+          { id: "rootcanal", name: "Root Canal Treatment", blurb: "Careful treatment that relieves tooth pain and saves the natural tooth.",
+            icon: '<path d="M12 3v6"/><path d="M12 9c0 4-5 4-5 8"/><path d="M12 9c0 4 5 4 5 8"/><path d="M7 21c0-1.5 1-2 2-2"/><path d="M17 21c0-1.5-1-2-2-2"/>' },
+          { id: "extractions", name: "Extractions", blurb: "Gentle removal of a tooth that cannot be saved, with clear aftercare advice.",
+            icon: '<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/>' },
+          { id: "whitening", name: "Teeth Whitening", blurb: "Brighten your smile safely with professional whitening at the clinic.",
+            icon: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>' },
+          { id: "dentures", name: "Dentures", blurb: "Comfortable, natural-looking dentures fitted to restore your bite and smile.",
+            icon: '<path d="M4 11a8 6.5 0 0 1 16 0c0 2-1 3-2 3H6c-1 0-2-1-2-3Z"/><path d="M8.5 14v3M12 14.5V18M15.5 14v3"/>' }
+        ];
+        var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+        var DEFAULT_OWNER_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+        var REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Normandie+Dental+Clinic+1690+W+Adams+Blvd+Los+Angeles+CA+90007";
+
+        /* ---------------- Storage ---------------- */
+        function loadAppts() {
+          try { return JSON.parse(localStorage.getItem("ndc_appts") || "[]"); } catch (e) { return []; }
+        }
+        function saveAppts(list) { localStorage.setItem("ndc_appts", JSON.stringify(list)); }
+        function loadPatient() {
+          try { return JSON.parse(localStorage.getItem("ndc_patient") || "null"); } catch (e) { return null; }
+        }
+        function savePatient(p) { localStorage.setItem("ndc_patient", JSON.stringify(p)); }
+        function ownerHash() { return localStorage.getItem("ndc_owner_hash") || DEFAULT_OWNER_HASH; }
+        function digits(s) { return (s || "").replace(/\D/g, ""); }
+        function phoneKey(s) { var d = digits(s); return d.length > 10 ? d.slice(-10) : d; }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function sha256(text) {
+          var buf = new TextEncoder().encode(text);
+          return crypto.subtle.digest("SHA-256", buf).then(function (h) {
+            return Array.prototype.map.call(new Uint8Array(h), function (b) {
+              return ("0" + b.toString(16)).slice(-2);
+            }).join("");
+          });
+        }
+
+        var toastTimer = null;
+        function toast(msg) {
+          var t = document.getElementById("toast");
+          t.textContent = msg;
+          t.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+        }
+
+        /* ---------------- Services ---------------- */
+        var svcGrid = document.getElementById("svc-grid");
+        svcGrid.innerHTML = SERVICES.map(function (s) {
+          return '<article class="svc-card">' +
+            '<div class="svc-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + s.icon + "</svg></div>" +
+            "<h3>" + esc(s.name) + "</h3><p>" + esc(s.blurb) + "</p>" +
+            '<button class="linkish" type="button" data-book-service="' + s.id + '">Book this service →</button>' +
+            "</article>";
+        }).join("");
+
+        /* ---------------- Booking state ---------------- */
+        var sel = { service: null, day: null, dayLabel: "", time: null };
+
+        function chipGroup(el, items, getLabel, isSel, onPick) {
+          el.innerHTML = "";
+          items.forEach(function (item) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.setAttribute("aria-pressed", isSel(item) ? "true" : "false");
+            b.innerHTML = getLabel(item);
+            b.addEventListener("click", function () { onPick(item); });
+            el.appendChild(b);
+          });
+        }
+
+        var serviceChips = document.getElementById("service-chips");
+        var dayChips = document.getElementById("day-chips");
+        var timeChips = document.getElementById("time-chips");
+
+        function renderServiceChips() {
+          chipGroup(serviceChips, SERVICES,
+            function (s) { return esc(s.name); },
+            function (s) { return sel.service === s.id; },
+            function (s) { sel.service = s.id; renderServiceChips(); });
+        }
+        function nextDays() {
+          var out = [];
+          var now = new Date();
+          for (var i = 0; i < 6; i++) {
+            var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+            var iso = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+            out.push({
+              iso: iso,
+              dow: i === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" }),
+              md: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+              full: d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
+            });
+          }
+          return out;
+        }
+        var DAYS = nextDays();
+        function renderDayChips() {
+          chipGroup(dayChips, DAYS,
+            function (d) { return '<span class="dow">' + esc(d.dow) + "</span> <small>" + esc(d.md) + "</small>"; },
+            function (d) { return sel.day === d.iso; },
+            function (d) { sel.day = d.iso; sel.dayLabel = d.full; renderDayChips(); });
+        }
+        function renderTimeChips() {
+          chipGroup(timeChips, TIMES,
+            function (t) { return esc(t); },
+            function (t) { return sel.time === t; },
+            function (t) { sel.time = t; renderTimeChips(); });
+        }
+        renderServiceChips(); renderDayChips(); renderTimeChips();
+
+        svcGrid.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-book-service]");
+          if (!b) return;
+          sel.service = b.getAttribute("data-book-service");
+          renderServiceChips();
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        });
+
+        function showError(id, msg) {
+          var el = document.getElementById(id);
+          el.textContent = msg;
+          el.classList.add("show");
+        }
+        function hideError(id) { document.getElementById(id).classList.remove("show"); }
+
+        var nameInput = document.getElementById("f-name");
+        var phoneInput = document.getElementById("f-phone");
+        var noteInput = document.getElementById("f-note");
+
+        var savedPatient = loadPatient();
+        if (savedPatient) { nameInput.value = savedPatient.name; phoneInput.value = savedPatient.phone; }
+
+        function serviceName(id) {
+          for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i].name;
+          return id;
+        }
+        function newRef(list) {
+          var ref;
+          do { ref = "ND-" + (1000 + Math.floor(Math.random() * 9000)); }
+          while (list.some(function (a) { return a.ref === ref; }));
+          return ref;
+        }
+
+        document.getElementById("submit-booking").addEventListener("click", function () {
+          hideError("form-error");
+          var name = nameInput.value.trim();
+          var phone = phoneInput.value.trim();
+          if (!sel.service) return showError("form-error", "Please choose a service (step 1).");
+          if (!sel.day) return showError("form-error", "Please choose a day (step 2).");
+          if (!sel.time) return showError("form-error", "Please choose a requested time (step 3).");
+          if (name.length < 2) return showError("form-error", "Please enter your full name.");
+          if (digits(phone).length < 7) return showError("form-error", "Please enter a phone number the clinic can call.");
+
+          var list = loadAppts();
+          var appt = {
+            ref: newRef(list), name: name, phone: phone,
+            service: sel.service, dateISO: sel.day, dateLabel: sel.dayLabel,
+            time: sel.time, note: noteInput.value.trim(),
+            status: "Requested", created: Date.now()
+          };
+          list.push(appt);
+          saveAppts(list);
+          savePatient({ name: name, phone: phone });
+          updateBadge();
+
+          document.getElementById("confirm-ref").textContent = appt.ref;
+          document.getElementById("confirm-title").textContent = "Thank you, " + name.split(" ")[0] + " — your request is in.";
+          document.getElementById("confirm-details").innerHTML =
+            "<li><span>Service</span><span>" + esc(serviceName(appt.service)) + "</span></li>" +
+            "<li><span>Day</span><span>" + esc(appt.dateLabel) + "</span></li>" +
+            "<li><span>Requested time</span><span>" + esc(appt.time) + "</span></li>" +
+            "<li><span>Status</span><span>Requested — awaiting confirmation</span></li>";
+          document.getElementById("confirm-phone").textContent = phone;
+          document.getElementById("booking-card").hidden = true;
+          var conf = document.getElementById("booking-confirm");
+          conf.hidden = false;
+          conf.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("book-another").addEventListener("click", function () {
+          document.getElementById("booking-confirm").hidden = true;
+          document.getElementById("booking-card").hidden = false;
+          sel.service = null; sel.day = null; sel.time = null;
+          noteInput.value = "";
+          renderServiceChips(); renderDayChips(); renderTimeChips();
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        });
+
+        /* ---------------- Panels ---------------- */
+        var mainView = document.getElementById("main-view");
+        var patientPanel = document.getElementById("patient-panel");
+        var ownerPanel = document.getElementById("owner-panel");
+
+        function showPanel(which) {
+          mainView.style.display = which ? "none" : "";
+          patientPanel.classList.toggle("open", which === "patient");
+          ownerPanel.classList.toggle("open", which === "owner");
+          window.scrollTo({ top: 0 });
+          if (which === "patient") renderPatient();
+          if (which === "owner" && ownerAuthed) renderOwner();
+        }
+        document.querySelectorAll("[data-open-patient]").forEach(function (b) {
+          b.addEventListener("click", function () { showPanel("patient"); });
+        });
+        document.querySelectorAll("[data-close-panels]").forEach(function (b) {
+          b.addEventListener("click", function () { showPanel(null); });
+        });
+        document.getElementById("owner-open").addEventListener("click", function () { showPanel("owner"); });
+        document.getElementById("patient-book-more").addEventListener("click", function () {
+          showPanel(null);
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        });
+
+        /* ---------------- Patient side ---------------- */
+        var STATUS_LABEL = {
+          "Requested": "Requested",
+          "Confirmed": "Confirmed",
+          "Completed": "Completed",
+          "Cancelled": "Cancelled",
+          "Cancel requested": "Cancellation requested"
+        };
+        var STATUS_CLASS = {
+          "Requested": "st-requested",
+          "Confirmed": "st-confirmed",
+          "Completed": "st-completed",
+          "Cancelled": "st-cancelled",
+          "Cancel requested": "st-cancelreq"
+        };
+
+        function myAppointments(p) {
+          var key = phoneKey(p.phone);
+          var nm = p.name.trim().toLowerCase();
+          return loadAppts().filter(function (a) {
+            return phoneKey(a.phone) === key && a.name.trim().toLowerCase() === nm;
+          }).sort(function (a, b) { return a.dateISO < b.dateISO ? -1 : a.dateISO > b.dateISO ? 1 : 0; });
+        }
+
+        function renderPatient() {
+          var p = loadPatient();
+          var signin = document.getElementById("patient-signin");
+          var listView = document.getElementById("patient-list-view");
+          if (!p) {
+            signin.hidden = false; listView.hidden = true;
+            return;
+          }
+          signin.hidden = true; listView.hidden = false;
+          document.getElementById("patient-who").textContent = p.name + " · " + p.phone;
+          var list = myAppointments(p);
+          var box = document.getElementById("patient-list");
+          if (!list.length) {
+            box.innerHTML = '<div class="empty-state">No appointments found for this name and number yet.<br />Book your first visit on the main page — it will appear here straight away.</div>';
+            return;
+          }
+          box.innerHTML = list.map(function (a) {
+            var html = '<article class="appt-card"><div class="appt-top">' +
+              '<span class="svc">' + esc(serviceName(a.service)) + "</span>" +
+              '<span class="status-pill ' + STATUS_CLASS[a.status] + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span></div>" +
+              '<div class="appt-meta"><strong>' + esc(a.dateLabel) + "</strong> · requested at <strong>" + esc(a.time) + "</strong> · Ref " + esc(a.ref) + "</div>";
+            if (a.note) html += '<div class="appt-note">' + esc(a.note) + "</div>";
+            if (a.status === "Requested" || a.status === "Confirmed") {
+              html += '<div class="appt-actions"><button class="btn btn-danger btn-small" type="button" data-cancel="' + esc(a.ref) + '">Request cancellation</button></div>';
+            }
+            if (a.status === "Cancel requested") {
+              html += '<div class="appt-meta" style="margin-top:10px;">You asked to cancel this visit. The clinic will confirm the cancellation by phone.</div>';
+            }
+            if (a.status === "Completed") {
+              html += '<div class="review-ask"><span class="stars" aria-hidden="true">★★★★★</span><p style="margin:6px 0 0;">Thanks for visiting us. If we earned it, a Google review helps other patients find us. <a href="' + REVIEW_URL + '" target="_blank" rel="noopener">Review us on Google</a></p></div>';
+            }
+            return html + "</article>";
+          }).join("");
+        }
+
+        document.getElementById("patient-list").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-cancel]");
+          if (!b) return;
+          var ref = b.getAttribute("data-cancel");
+          var list = loadAppts();
+          list.forEach(function (a) { if (a.ref === ref) a.status = "Cancel requested"; });
+          saveAppts(list);
+          renderPatient();
+          toast("Cancellation requested — the clinic will confirm by phone.");
+        });
+
+        document.getElementById("patient-lookup").addEventListener("click", function () {
+          hideError("patient-error");
+          var name = document.getElementById("p-name").value.trim();
+          var phone = document.getElementById("p-phone").value.trim();
+          if (name.length < 2) return showError("patient-error", "Please enter the name you booked with.");
+          if (digits(phone).length < 7) return showError("patient-error", "Please enter the phone number you booked with.");
+          savePatient({ name: name, phone: phone });
+          renderPatient();
+        });
+
+        document.getElementById("patient-signout").addEventListener("click", function () {
+          localStorage.removeItem("ndc_patient");
+          document.getElementById("p-name").value = "";
+          document.getElementById("p-phone").value = "";
+          renderPatient();
+        });
+
+        /* ---------------- Owner side ---------------- */
+        var ownerAuthed = false;
+
+        function unhandledCount() {
+          return loadAppts().filter(function (a) { return a.status === "Requested"; }).length;
+        }
+        function updateBadge() {
+          var n = unhandledCount();
+          var badge = document.getElementById("owner-badge");
+          badge.hidden = n === 0;
+          badge.textContent = n;
+        }
+        updateBadge();
+
+        document.getElementById("owner-login").addEventListener("click", tryOwnerLogin);
+        document.getElementById("o-code").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") tryOwnerLogin();
+        });
+        function tryOwnerLogin() {
+          hideError("owner-error");
+          var code = document.getElementById("o-code").value;
+          if (!code) return showError("owner-error", "Enter the owner access code.");
+          sha256(code).then(function (h) {
+            if (h === ownerHash()) {
+              ownerAuthed = true;
+              document.getElementById("owner-signin").hidden = true;
+              document.getElementById("owner-dash").hidden = false;
+              renderOwner();
+            } else {
+              showError("owner-error", "That code is not right. Please try again.");
+            }
+          });
+        }
+
+        function renderOwner() {
+          var list = loadAppts().slice().sort(function (a, b) { return b.created - a.created; });
+          var n = unhandledCount();
+          document.getElementById("owner-new-count").textContent =
+            n === 0 ? "No new requests waiting." : n + (n === 1 ? " new request" : " new requests") + " waiting for a call-back.";
+          var box = document.getElementById("owner-list");
+          if (!list.length) {
+            box.innerHTML = '<div class="empty-state">No appointment requests yet. New bookings made on this site will appear here.</div>';
+            return;
+          }
+          box.innerHTML = list.map(function (a) {
+            var html = '<article class="appt-card"><div class="appt-top">' +
+              '<span class="svc">' + esc(a.name) + "</span>" +
+              '<span class="status-pill ' + STATUS_CLASS[a.status] + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span></div>" +
+              '<div class="appt-meta"><a href="tel:' + esc(digits(a.phone)) + '"><strong>' + esc(a.phone) + "</strong></a> · " +
+              esc(serviceName(a.service)) + " · <strong>" + esc(a.dateLabel) + "</strong> at <strong>" + esc(a.time) + "</strong> · Ref " + esc(a.ref) + "</div>";
+            if (a.note) html += '<div class="appt-note">Patient note: ' + esc(a.note) + "</div>";
+            if (a.status === "Cancel requested") {
+              html += '<div class="appt-note" style="font-weight:600;">The patient has asked to cancel this visit.</div>';
+            }
+            html += '<div class="appt-actions seg" role="group" aria-label="Set status for ' + esc(a.ref) + '">' +
+              ["Confirmed", "Completed", "Cancelled"].map(function (s) {
+                return '<button type="button" data-set-status="' + esc(a.ref) + "|" + s + '"' + (a.status === s ? ' class="on"' : "") + ">" + s + "</button>";
+              }).join("") + "</div>";
+            return html + "</article>";
+          }).join("");
+        }
+
+        document.getElementById("owner-list").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-set-status]");
+          if (!b) return;
+          var parts = b.getAttribute("data-set-status").split("|");
+          var list = loadAppts();
+          list.forEach(function (a) { if (a.ref === parts[0]) a.status = parts[1]; });
+          saveAppts(list);
+          updateBadge();
+          renderOwner();
+          toast("Status updated to " + parts[1] + ".");
+        });
+
+        document.getElementById("code-save").addEventListener("click", function () {
+          hideError("code-error");
+          var cur = document.getElementById("o-cur").value;
+          var nw = document.getElementById("o-new").value;
+          if (nw.length < 4) return showError("code-error", "The new code needs at least 4 characters.");
+          sha256(cur).then(function (h) {
+            if (h !== ownerHash()) return showError("code-error", "The current code you entered is not right.");
+            sha256(nw).then(function (h2) {
+              localStorage.setItem("ndc_owner_hash", h2);
+              document.getElementById("o-cur").value = "";
+              document.getElementById("o-new").value = "";
+              toast("Owner access code changed.");
+            });
+          });
+        });
+
+        document.getElementById("owner-signout").addEventListener("click", function () {
+          ownerAuthed = false;
+          document.getElementById("o-code").value = "";
+          document.getElementById("owner-signin").hidden = false;
+          document.getElementById("owner-dash").hidden = true;
+          showPanel(null);
+        });
+      })();
+    </script>
+  </body>
+</html>
