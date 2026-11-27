@@ -386,7 +386,7 @@
             </div>
           </div>
           <div class="hero-photo">
-            <img src="assets/hero.jpg" alt="A dentist chatting with a smiling patient in a bright, modern treatment room" width="1100" height="733" fetchpriority="high" />
+            <img src="assets/hero.jpg" alt="A dentist chatting with a smiling patient in a bright, modern treatment room" width="1800" height="1200" fetchpriority="high" />
             <div class="card-float">
               <div class="t">New patients welcome</div>
               <div class="s">Book online any time — we call to confirm.</div>
@@ -595,11 +595,11 @@
           <button class="btn btn-ghost btn-small" type="button" data-close-panels>← Back to site</button>
         </div>
         <div id="owner-signin">
-          <p class="panel-sub">For the clinic team only. Enter the owner access code to see appointment requests.</p>
+          <p class="panel-sub" id="owner-signin-sub">For the clinic team only. Enter the owner access code to see appointment requests.</p>
           <div class="narrow-card">
             <div class="form-error" id="owner-error" role="alert"></div>
             <div class="field">
-              <label for="o-code">Owner access code</label>
+              <label for="o-code" id="o-code-label">Owner access code</label>
               <input id="o-code" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" />
             </div>
             <button class="btn btn-solid" type="button" id="owner-login" style="width: 100%;">Open dashboard</button>
@@ -664,7 +664,6 @@
             icon: '<path d="M4 11a8 6.5 0 0 1 16 0c0 2-1 3-2 3H6c-1 0-2-1-2-3Z"/><path d="M8.5 14v3M12 14.5V18M15.5 14v3"/>' }
         ];
         var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
-        var DEFAULT_OWNER_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
         var REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Normandie+Dental+Clinic+1690+W+Adams+Blvd+Los+Angeles+CA+90007";
 
         /* ---------------- Storage ---------------- */
@@ -676,7 +675,7 @@
           try { return JSON.parse(localStorage.getItem("ndc_patient") || "null"); } catch (e) { return null; }
         }
         function savePatient(p) { localStorage.setItem("ndc_patient", JSON.stringify(p)); }
-        function ownerHash() { return localStorage.getItem("ndc_owner_hash") || DEFAULT_OWNER_HASH; }
+        function ownerHash() { return localStorage.getItem("ndc_owner_hash") || null; }
         function digits(s) { return (s || "").replace(/\D/g, ""); }
         function phoneKey(s) { var d = digits(s); return d.length > 10 ? d.slice(-10) : d; }
         function esc(s) {
@@ -857,7 +856,7 @@
           ownerPanel.classList.toggle("open", which === "owner");
           window.scrollTo({ top: 0 });
           if (which === "patient") renderPatient();
-          if (which === "owner" && ownerAuthed) renderOwner();
+          if (which === "owner") { refreshOwnerSignin(); if (ownerAuthed) renderOwner(); }
         }
         document.querySelectorAll("[data-open-patient]").forEach(function (b) {
           b.addEventListener("click", function () { showPanel("patient"); });
@@ -976,10 +975,33 @@
         document.getElementById("o-code").addEventListener("keydown", function (e) {
           if (e.key === "Enter") tryOwnerLogin();
         });
+        function refreshOwnerSignin() {
+          var setup = !ownerHash();
+          document.getElementById("owner-signin-sub").textContent = setup
+            ? "For the clinic team only. This dashboard has no access code yet — choose one now to set it up, and use it to sign in from then on."
+            : "For the clinic team only. Enter the owner access code to see appointment requests.";
+          document.getElementById("o-code-label").textContent = setup ? "Choose an access code (at least 4 characters)" : "Owner access code";
+          document.getElementById("owner-login").textContent = setup ? "Set code & open dashboard" : "Open dashboard";
+        }
+        refreshOwnerSignin();
+
         function tryOwnerLogin() {
           hideError("owner-error");
           var code = document.getElementById("o-code").value;
           if (!code) return showError("owner-error", "Enter the owner access code.");
+          if (!ownerHash()) {
+            if (code.length < 4) return showError("owner-error", "Choose a code of at least 4 characters.");
+            sha256(code).then(function (h) {
+              localStorage.setItem("ndc_owner_hash", h);
+              ownerAuthed = true;
+              document.getElementById("o-code").value = "";
+              document.getElementById("owner-signin").hidden = true;
+              document.getElementById("owner-dash").hidden = false;
+              renderOwner();
+              toast("Access code set — use it to sign in next time.");
+            });
+            return;
+          }
           sha256(code).then(function (h) {
             if (h === ownerHash()) {
               ownerAuthed = true;
@@ -1053,6 +1075,7 @@
           document.getElementById("o-code").value = "";
           document.getElementById("owner-signin").hidden = false;
           document.getElementById("owner-dash").hidden = true;
+          refreshOwnerSignin();
           showPanel(null);
         });
       })();
